@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘苏阳 — 品牌传播与内容策略</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F0EB;
+    --bg-deep: #EDE6DD;
+    --ink: #1A1A1A;
+    --ink-light: #6B6560;
+    --accent: #C4501A;
+    --accent-warm: #E8693A;
+    --cream: #FAF7F3;
+    --sage: #8A9A7B;
+    --sage-light: #D4DED0;
+    --charcoal: #2C2926;
+    --gold: #B8965A;
+    --border: rgba(26,26,26,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* ========== NAV ========== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(245,240,235,0.85);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    padding: 0.75rem 3rem;
+    background: rgba(245,240,235,0.95);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .nav-logo span {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-light);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+    position: relative;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 4rem 5rem;
+    position: relative;
+  }
+
+  .hero-left::before {
+    content: '传';
+    position: absolute;
+    top: 50%;
+    left: -2rem;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 28rem;
+    font-weight: 900;
+    color: rgba(196,80,26,0.04);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: slideUp 0.8s ease forwards;
+    animation-delay: 0.2s;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 40px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 5.5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: slideUp 0.8s ease forwards;
+    animation-delay: 0.4s;
+  }
+
+  .hero-name-en {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-light);
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: slideUp 0.8s ease forwards;
+    animation-delay: 0.5s;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--ink-light);
+    max-width: 480px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: slideUp 0.8s ease forwards;
+    animation-delay: 0.6s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: slideUp 0.8s ease forwards;
+    animation-delay: 0.8s;
+  }
+
+  .stat {
+    position: relative;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .stat-number span {
+    font-size: 1.4rem;
+    color: var(--accent);
+    vertical-align: super;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    letter-spacing: 0.05em;
+    margin-top: 0.4rem;
+  }
+
+  .hero-contact {
+    display: flex;
+    gap: 2rem;
+    opacity: 0;
+    animation: slideUp 0.8s ease forwards;
+    animation-delay: 1s;
+  }
+
+  .contact-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    font-weight: 400;
+  }
+
+  .contact-pill svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--accent);
+  }
+
+  .hero-right {
+    background: var(--charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(196,80,26,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem;
+  }
+
+  .hero-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    line-height: 1.6;
+    max-width: 400px;
+    position: relative;
+  }
+
+  .hero-quote::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--accent);
+    position: absolute;
+    top: -3.5rem;
+    left: -1.5rem;
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .quote-attr {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 2rem;
+  }
+
+  .floating-badges {
+    position: absolute;
+    bottom: 4rem;
+    left: 4rem;
+    right: 4rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.05);
+    transition: all 0.3s;
+  }
+
+  .badge:hover {
+    border-color: var(--accent);
+    color: var(--accent-warm);
+    background: rgba(196,80,26,0.1);
+  }
+
+  /* ========== SECTION COMMON ========== */
+  section {
+    padding: 7rem 5rem;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ========== EXPERIENCE ========== */
+  .experience {
+    background: var(--cream);
+  }
+
+  .exp-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    transition: all 0.4s ease;
+  }
+
+  .exp-item:first-child { padding-top: 0; }
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-item:hover {
+    transform: translateX(8px);
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -5rem;
+    top: 3rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .exp-item:first-child::before { top: 0; }
+  .exp-item:hover::before { opacity: 1; }
+
+  .exp-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    letter-spacing: 0.05em;
+    padding-top: 0.3rem;
+  }
+
+  .exp-current {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 0.15rem 0.6rem;
+    border-radius: 3px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  .exp-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-company {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+
+  .exp-company span {
+    color: var(--ink-light);
+    font-weight: 400;
+  }
+
+  .exp-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .exp-highlights p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--ink-light);
+    font-weight: 300;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .exp-highlights p::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--sage);
+  }
+
+  .exp-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .exp-tag {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 3px;
+    background: var(--sage-light);
+    color: var(--charcoal);
+    letter-spacing: 0.03em;
+    font-weight: 500;
+  }
+
+  /* ========== PROJECTS ========== */
+  .projects {
+    background: var(--charcoal);
+    color: white;
+  }
+
+  .projects .section-title {
+    color: white;
+  }
+
+  .projects .section-line {
+    background: rgba(255,255,255,0.1);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .project-card {
+    padding: 2.5rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+
+  .project-card:hover {
+    border-color: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-4px);
+  }
+
+  .project-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .project-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    margin-bottom: 1rem;
+  }
+
+  .project-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+    line-height: 1.3;
+  }
+
+  .project-card p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .project-card.featured .project-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-deliverables {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .deliverable {
+    font-size: 0.7rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.03em;
+  }
+
+  /* ========== SKILLS ========== */
+  .skills {
+    background: var(--bg);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-block {
+    padding: 2.5rem;
+    background: var(--cream);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .skill-block::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .skill-block:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  }
+
+  .skill-block:hover::after {
+    transform: scaleX(1);
+  }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .skill-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .skill-block p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--ink-light);
+    font-weight: 300;
+  }
+
+  /* ========== FOOTER / CONTACT ========== */
+  .contact {
+    background: var(--ink);
+    color: white;
+    text-align: center;
+    padding: 7rem 5rem;
+  }
+
+  .contact-pretitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+  }
+
+  .contact-subtitle {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+
+  .contact-methods {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .contact-method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .contact-method-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .contact-method-value {
+    font-size: 1.1rem;
+    color: white;
+    font-weight: 500;
+  }
+
+  .contact-method-value a {
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 2px;
+    transition: border-color 0.3s;
+  }
+
+  .contact-method-value a:hover {
+    border-color: var(--accent);
+  }
+
+  .footer-line {
+    width: 60px;
+    height: 1px;
+    background: rgba(255,255,255,0.15);
+    margin: 0 auto 2rem;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid rgba(138,154,123,0.4);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    color: var(--sage);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--sage);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    section { padding: 5rem 3rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 8rem 3rem 4rem; }
+    .hero-name { font-size: 4rem; }
+    .hero-right { min-height: 50vh; }
+    .project-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 1rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 4rem 1.5rem; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    .hero-name { font-size: 3rem; }
+    .hero-desc { font-size: 1rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .stat-number { font-size: 2.2rem; }
+    .section-title { font-size: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.8rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-contact { flex-direction: column; gap: 0.8rem; }
+    .contact h2 { font-size: 2rem; }
+    .contact-methods { flex-direction: column; gap: 2rem; }
+    .nav-links { display: none; }
+    .floating-badges { left: 2rem; right: 2rem; bottom: 2rem; }
+    .hero-visual { padding: 3rem 2rem; }
+    .contact { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">刘苏阳 <span>·</span> Strategist</div>
+  <ul class="nav-links">
+    <li><a href="#experience">经历</a></li>
+    <li><a href="#projects">项目</a></li>
+    <li><a href="#skills">能力</a></li>
+    <li><a href="#contact">联系</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Brand & Content Strategist</div>
+    <h1 class="hero-name">刘苏阳</h1>
+    <p class="hero-name-en">Liu Suyang</p>
+    <p class="hero-desc">
+      13 年品牌传播与内容营销经验，兼具甲乙方双重视角。<br>
+      擅长复杂内容项目的统筹落地与跨部门资源整合，<br>
+      服务方向以企业品牌、机构传播、企业文化项目为主。
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">13<span>+</span></div>
+        <div class="stat-label">年行业经验</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100<span>%</span></div>
+        <div class="stat-label">项目交付准确率</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">6<span>人</span></div>
+        <div class="stat-label">团队从零搭建</div>
+      </div>
+    </div>
+    <div class="hero-contact">
+      <div class="contact-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        137-1865-2031
+      </div>
+      <div class="contact-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        suyang008@139.com
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-quote">
+        好的品牌传播，<br>是让复杂的事<br>变得简单而动人
+      </div>
+      <div class="quote-attr">— 职业信条</div>
+    </div>
+    <div class="floating-badges">
+      <div class="badge">品牌策略</div>
+      <div class="badge">内容统筹</div>
+      <div class="badge">整合营销</div>
+      <div class="badge">企业文化</div>
+      <div class="badge">CSR传播</div>
+      <div class="badge">AIGC</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">职业经历</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-item reveal">
+      <div class="exp-time">
+        2024.12 — 至今
+        <div class="exp-current">在职</div>
+      </div>
+      <div class="exp-content">
+        <h3>项目总监</h3>
+        <div class="exp-company">北京灵跃盈熙营销策划 <span>· 乙方</span></div>
+        <div class="exp-highlights">
+          <p>统筹中种国际、北奥集团、华润燃气等年度重点客户的品牌传播与内容营销全链路</p>
+          <p>主导中种国际年度 PR 策略，维护央视、人民网等核心媒体关系，构建危机预防体系</p>
+          <p>负责华润燃气 95777 服务号年度运营，粉丝量与活跃度同比双位数增长</p>
+          <p>搭建 10+ 家视频制作供应商资源池，多个年度框架项目交付准确率 100%</p>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">品牌公关</span>
+          <span class="exp-tag">新媒体运营</span>
+          <span class="exp-tag">供应商管理</span>
+          <span class="exp-tag">危机预防</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-time">2023.04 — 2024.06</div>
+      <div class="exp-content">
+        <h3>资深内容策划（品牌中心）</h3>
+        <div class="exp-company">北京我爱我家房地产经纪 <span>· 甲方</span></div>
+        <div class="exp-highlights">
+          <p>作为品牌中心唯一策划，独立统筹集团品牌主张「住进每一种生活」全年落地传播</p>
+          <p>主导优秀经纪人/门店 IP 包装项目，打造多个精品企业文化案例</p>
+          <p>主导 VR 看房、AI 大模型客服等重点科技项目的整合传播策划</p>
+          <p>新媒体矩阵粉丝增长 35%、互动率提升 83%</p>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">品牌统筹</span>
+          <span class="exp-tag">企业文化</span>
+          <span class="exp-tag">科技传播</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-time">2017.01 — 2020.02</div>
+      <div class="exp-content">
+        <h3>内容总监</h3>
+        <div class="exp-company">北京灵跃盈熙营销策划 <span>· 乙方</span></div>
+        <div class="exp-highlights">
+          <p>从 0 到 1 搭建并管理 6 人内容团队，建立工作流程与内容质量标准</p>
+          <p>主导 100+ 项重点公关及 Social 传播项目</p>
+          <p>为多位知名企业高管提供个人品牌定位及内容定制服务</p>
+          <p>结合客户业务战略制定年度整合传播方案（PR、社交媒体、内容营销）</p>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">团队搭建</span>
+          <span class="exp-tag">高管IP</span>
+          <span class="exp-tag">整合传播</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-time">2013.12 — 2016.09</div>
+      <div class="exp-content">
+        <h3>资深文案</h3>
+        <div class="exp-company">北京中海互动广告 <span>· 乙方</span></div>
+        <div class="exp-highlights">
+          <p>负责核心客户广告文案、公关稿、社交媒体内容及 TVC 脚本创作</p>
+          <p>参与制定社交媒体整体策略，客户账号活跃度提升 150%</p>
+          <p>产出 20+ 份市场及竞品分析报告</p>
+        </div>
+        <div class="exp-tags">
+          <span class="exp-tag">广告创意</span>
+          <span class="exp-tag">TVC脚本</span>
+          <span class="exp-tag">竞品分析</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">代表项目</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="project-grid">
+    <div class="project-card featured reveal">
+      <div class="project-meta">
+        <div class="project-label">2024 – 2025 · 整合内容统筹</div>
+        <h3>世界人形机器人大赛</h3>
+        <p>作为项目内容负责人，对接客户品牌方、赛事运营方、多家视频供应商及赞助商，统筹从策略规划到多平台发布的全链路内容体系。项目交付零延误，赛事品牌影响力与受众互动双重提升。</p>
+      </div>
+      <div>
+        <div class="project-deliverables">
+          <span class="deliverable">赛事纪录片</span>
+          <span class="deliverable">预热视频</span>
+          <span class="deliverable">赛队宣传片</span>
+          <span class="deliverable">多平台内容体系</span>
+          <span class="deliverable">赞助商协调</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-label">品牌升级 · 甲方视角</div>
+      <h3>我爱我家「住进每一种生活」</h3>
+      <p>独立完成集团品牌主张全年落地传播，涵盖 TVC 脚本、高管演讲稿、品牌深度文章等核心内容创作，品牌美誉度与内部凝聚力显著提升。</p>
+      <div class="project-deliverables">
+        <span class="deliverable">TVC</span>
+        <span class="deliverable">演讲稿</span>
+        <span class="deliverable">品牌文章</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-label">年度运营 · 新媒体</div>
+      <h3>华润燃气 95777 服务号</h3>
+      <p>构建以用户服务和增值为核心的运营 SOP，实现粉丝量与活跃度同比双位数增长，建立可复制的服务号运营方法论。</p>
+      <div class="project-deliverables">
+        <span class="deliverable">运营SOP</span>
+        <span class="deliverable">用户增长</span>
+        <span class="deliverable">内容矩阵</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">核心能力</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-block reveal">
+      <span class="skill-icon">◎</span>
+      <h3>复杂项目统筹</h3>
+      <p>多项目并行管理，内容全链路策划执行，供应商资源池搭建与管控，多方利益协调与交付把控</p>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-icon">⟐</span>
+      <h3>跨部门协作</h3>
+      <p>品牌/产研/销售/运维/外部机构多方资源整合，从 0 到 1 搭建并管理内容团队</p>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-icon">✦</span>
+      <h3>品牌传播</h3>
+      <p>品牌定位与 Brand House 构建，整合营销传播（IMC），企业文化宣导，高管 IP 塑造</p>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-icon">▣</span>
+      <h3>内容创作</h3>
+      <p>企业文案、高管演讲稿、TVC 脚本、公关稿件，全平台新媒体内容策划与创作</p>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-icon">◈</span>
+      <h3>CSR/机构传播</h3>
+      <p>行业赛事传播、企业社会责任项目策划、政府及媒体关系维护、危机预防与管理</p>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-icon">⚡</span>
+      <h3>AIGC 提效</h3>
+      <p>熟练运用 ChatGPT、Midjourney、Gemini 等工具赋能内容创作全流程，显著提升产出效率</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      在职，可一个月内到岗
+    </div>
+    <div class="contact-pretitle">Get in Touch</div>
+    <h2>期待与您合作</h2>
+    <p class="contact-subtitle">品牌传播 · 内容统筹 · 企业文化 · CSR</p>
+    <div class="contact-methods">
+      <div class="contact-method">
+        <span class="contact-method-label">电话</span>
+        <span class="contact-method-value"><a href="tel:13718652031">137-1865-2031</a></span>
+      </div>
+      <div class="contact-method">
+        <span class="contact-method-label">邮箱</span>
+        <span class="contact-method-value"><a href="mailto:suyang008@139.com">suyang008@139.com</a></span>
+      </div>
+    </div>
+    <div class="footer-line"></div>
+    <p class="footer-copy">© 2026 刘苏阳. Designed with intention.</p>
+  </div>
+</section>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
